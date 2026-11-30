@@ -1,0 +1,7 @@
+name = "uniform_bars"
+version = "1.0.0"
+defaultTargets = ["UniformBars"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "UniformBars"

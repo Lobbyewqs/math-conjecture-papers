@@ -1,0 +1,7 @@
+name = "strip_proofs"
+version = "1.0.0"
+defaultTargets = ["StripProofs"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "StripProofs"

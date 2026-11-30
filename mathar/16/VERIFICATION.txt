@@ -1,0 +1,66 @@
+Mathar conjecture 16 (equation 40); complete bivariate distribution on 5-by-n boards.
+Clean extraction with no .olean files or package/build cache. Date: 2026-11-29 (America/Los_Angeles).
+Reproduction commands run with Lean 4.19.0; project dependencies: Init and Std.
+
+$ lake env lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Exit code: 0
+
+$ lake build
+✔ [2/10] Built StaggeredBars.Geometry
+✔ [3/10] Built StaggeredBars.Bivariate
+✔ [4/10] Built StaggeredBars.Transfer
+✔ [5/10] Built StaggeredBars.Registry
+✔ [6/10] Built StaggeredBars.Conjecture
+✔ [7/10] Built StaggeredBars.Weights
+✔ [8/10] Built StaggeredBars.JointFormula
+✔ [9/10] Built StaggeredBars
+Build completed successfully.
+Exit code: 0
+
+$ lake env lean --trust=0 -DwarningAsError=true Audit.lean
+StaggeredBars.equation40 (f : Nat → Int) :
+  (∀ (n : Nat), StaggeredBars.cauchy StaggeredBars.denominator f n = StaggeredBars.printedRHS n) ↔
+    f = fun n => ↑(StaggeredBars.rawDrawings n).length
+StaggeredBars.joint_unique (f : StaggeredBars.Bi.Series) :
+  StaggeredBars.Bi.act StaggeredBars.totalD f = StaggeredBars.Bi.value StaggeredBars.totalP ↔
+    f = StaggeredBars.jointCount
+StaggeredBars.joint_zero (n : Nat) : StaggeredBars.jointCount n 0 = StaggeredBars.count n
+'StaggeredBars.raw_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeredBars.raw_nodup' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.corners_ordered' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.weighted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeredBars.weighted_nodup' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.exact_weights' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.local_witness' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.Bi.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeredBars.equation40' depends on axioms: [propext, Quot.sound]
+'StaggeredBars.joint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeredBars.joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+$ lake env lean --trust=0 -DwarningAsError=true --run Replay.lean
+Kernel replay OK: StaggeredBars.shapes_exhaustive
+Kernel replay OK: StaggeredBars.corners_ordered
+Kernel replay OK: StaggeredBars.raw_spec
+Kernel replay OK: StaggeredBars.raw_nodup
+Kernel replay OK: StaggeredBars.exact_edges
+Kernel replay OK: StaggeredBars.equation40
+Kernel replay OK: StaggeredBars.weighted_spec
+Kernel replay OK: StaggeredBars.weighted_nodup
+Kernel replay OK: StaggeredBars.exact_weights
+Kernel replay OK: StaggeredBars.Bi.act_mul
+Kernel replay OK: StaggeredBars.local_witness
+Kernel replay OK: StaggeredBars.joint_formula
+Kernel replay OK: StaggeredBars.joint_unique
+Kernel replay OK: StaggeredBars.joint_zero
+Rechecked 558 safe, total project declarations; zero new logical axioms.
+Exit code: 0
+
+$ python check_rectangles.py
+Widths 0..28: complete joint histograms agree; 56108 individually placed tilings.
+Mathar Table 34: all 12 printed totals and all 108 joint-count entries agree (n=4..48).
+Univariate and bivariate specializations agree at all 26 multiples of four through width 100.
+Exit code: 0
+
+paper.pdf: 4 pages; typesetter warnings: 0; byte-identical rebuild; SHA256 9bd093ee03441c1690a0597001d18b0f3d44281c1a788311673bec356125cfb8

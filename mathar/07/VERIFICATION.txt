@@ -1,0 +1,92 @@
+Clean rebuild from the extracted archive. Only Lean Init and Std are imported as dependencies.
+Toolchain: leanprover/lean4:v4.19.0
+
+$ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Exit code: 0
+
+$ lake env lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Exit code: 0
+
+$ lake build
+✔ [2/7] Built UniformBars.Geometry
+✔ [3/7] Built UniformBars.Series
+✔ [4/7] Built UniformBars.Counting
+✔ [5/7] Built UniformBars.Theorem
+✔ [6/7] Built UniformBars
+Build completed successfully.
+Exit code: 0
+
+$ lake env lean --trust=0 -DwarningAsError=true Audit.lean
+UniformBars.drawings_spec {k n : Nat} (hk : 0 < k) (d : UniformBars.Drawing) :
+  d ∈ UniformBars.drawings k n ↔ UniformBars.Valid k n d
+UniformBars.drawings_nodup (k n : Nat) : (UniformBars.drawings k n).Nodup
+UniformBars.joint_bounds {k : Nat} (hk : 0 < k) (w : UniformBars.Word) (p : Bool) (x y : Nat)
+  (hy : y ∈ UniformBars.joints k p x w) : x ≤ y ∧ y < x + UniformBars.width k w ∧ (p = false → x < y)
+UniformBars.joints_nodup {k : Nat} (hk : 0 < k) (w : UniformBars.Word) (p : Bool) (x : Nat) :
+  (UniformBars.joints k p x w).Nodup
+UniformBars.crossings_lay (k : Nat) (w : UniformBars.Word) :
+  UniformBars.crossings k (UniformBars.lay k w) = (k - 1) * UniformBars.seams false w
+UniformBars.uniform_zero {k : Nat} (hk : 2 ≤ k) :
+  UniformBars.den k (UniformBars.tilingSeries k 0) =
+    UniformBars.plus UniformBars.one (UniformBars.shift k UniformBars.one)
+UniformBars.tiling_impossible {k t : Nat} (h : ¬k - 1 ∣ t) : UniformBars.tilingSeries k t = fun x => 0
+UniformBars.uniform_positive {k : Nat} (hk : 2 ≤ k) (r : Nat) :
+  UniformBars.iterate (UniformBars.den k) (r + 2) (UniformBars.tilingSeries k ((k - 1) * (r + 1))) =
+    UniformBars.shift (k * (r + 2)) (UniformBars.iterate UniformBars.diff r UniformBars.one)
+UniformBars.uniform_unique {k : Nat} (hk : 2 ≤ k) (r : Nat) (f : UniformBars.Series) :
+  UniformBars.iterate (UniformBars.den k) (r + 2) f =
+      UniformBars.shift (k * (r + 2)) (UniformBars.iterate UniformBars.diff r UniformBars.one) ↔
+    f = UniformBars.tilingSeries k ((k - 1) * (r + 1))
+UniformBars.bivariate_succ {k : Nat} (hk : 2 ≤ k) (r : Nat) :
+  UniformBars.minus (UniformBars.den k (UniformBars.tilingSeries k ((k - 1) * (r + 1))))
+      (UniformBars.shift k (UniformBars.diff (UniformBars.tilingSeries k ((k - 1) * r)))) =
+    if r = 0 then UniformBars.minus (fun x => 0) (UniformBars.shift k UniformBars.one) else fun x => 0
+UniformBars.mathar7 (t : Nat) :
+  (t % 2 = 1 → UniformBars.tilingSeries 3 t = fun x => 0) ∧
+    (0 < t →
+      t % 2 = 0 →
+        UniformBars.iterate (UniformBars.den 3) (t / 2 + 1) (UniformBars.tilingSeries 3 t) =
+          UniformBars.shift (3 * (t / 2 + 1)) (UniformBars.iterate UniformBars.diff (t / 2 - 1) UniformBars.one))
+'UniformBars.drawings_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.drawings_nodup' depends on axioms: [propext, Quot.sound]
+'UniformBars.crossings_lay' depends on axioms: [propext, Quot.sound]
+'UniformBars.uniform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.tiling_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.uniform_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.uniform_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.bivariate_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBars.mathar7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+$ lake env lean --trust=0 -DwarningAsError=true --run Replay.lean
+Kernel replay OK: UniformBars.drawings_spec
+Kernel replay OK: UniformBars.drawings_nodup
+Kernel replay OK: UniformBars.joint_bounds
+Kernel replay OK: UniformBars.joints_nodup
+Kernel replay OK: UniformBars.crossings_lay
+Kernel replay OK: UniformBars.uniform_zero
+Kernel replay OK: UniformBars.tiling_impossible
+Kernel replay OK: UniformBars.uniform_positive
+Kernel replay OK: UniformBars.uniform_unique
+Kernel replay OK: UniformBars.bivariate_succ
+Kernel replay OK: UniformBars.mathar7
+Rechecked 222 safe, total project declarations; zero new logical axioms.
+Exit code: 0
+
+$ python check_rectangles.py
+k=2, n=0..20, t=0..20: all agree; 28656 tilings.
+k=3, n=0..20, t=0..39: all agree; 4022 tilings.
+  Table 17, n=9, t=0,2,...,10: [14, 4, 1, 0, 0, 0]
+  Table 17, n=12, t=0,2,...,10: [36, 19, 4, 1, 0, 0]
+  Table 17, n=15, t=0,2,...,10: [95, 64, 25, 4, 1, 0]
+  Table 17, n=18, t=0,2,...,10: [250, 212, 97, 31, 4, 1]
+k=4, n=0..20, t=0..58: all agree; 1251 tilings.
+k=5, n=0..20, t=0..77: all agree; 570 tilings.
+k=6, n=0..20, t=0..96: all agree; 321 tilings.
+k=7, n=0..20, t=0..115: all agree; 210 tilings.
+8631 coefficient comparisons; 35030 directly placed tilings.
+Exit code: 0
+
+paper.pdf: 3 pages; zero typesetter warnings; rebuild byte-identical; SHA256 f158ee2a004c86b3692eee786dd79c091382107015c7e2ec67155d7b4e5ff922

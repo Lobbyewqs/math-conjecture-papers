@@ -1,0 +1,7 @@
+name = "staggered_bars"
+version = "1.0.0"
+defaultTargets = ["StaggeredBars"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "StaggeredBars"
