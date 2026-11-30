@@ -1,0 +1,14 @@
+con-ron: parse done: 216571 fold records — the file's 216571, 0 built-in prelude records synthesised; store 80683976 expression, 13101 level, 1425899 name nodes t=33.478s (parse 33.478s)
+con-ron: install 0/216571 inductive Eq t=33.515s
+con-ron: install 50000/216571 theorem Lean.Grind.AC.Seq.union_k_eq_union t=35.677s
+con-ron: install 100000/216571 theorem Nat.not_odd_iff t=38.623s
+con-ron: install 150000/216571 theorem New.Data.movedDatum._proof_4 t=42.526s
+con-ron: install 200000/216571 theorem New.Variety.semilinearOfBasis_single t=48.626s
+con-ron: install done: 216571/216571 declarations installed, 213887 checks pending; store 82754831 expression (82754831 persistent), 17285 level, 1430977 name nodes t=52.169s (install 18.691s)
+con-ron: check 50000/213887 definition Homeomorph.setCongr t=56.409s
+con-ron: check 100000/213887 theorem noZeroDivisors_iff_forall_mem_nonZeroDivisors t=67.753s
+con-ron: check 150000/213887 theorem New.Data.unfoldStageOn_update._proof_1_6 t=98.017s
+con-ron: check 200000/213887 theorem New.exists_baseChange_isIwahoriEigen._simp_1_3 t=136.682s
+con-ron: check done: 213887/213887 t=159.762s (check 107.593s)
+con-ron: done: parse 33.478s, install 18.691s, check 107.593s, 6 workers t=159.762s
+con-ron: accepted 216571 declarations (--verified)
